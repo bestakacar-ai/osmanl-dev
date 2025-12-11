@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Dijital Kitap</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #4a3b2f;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        color: white;
+    }
+
+    #viewer {
+        width: 90%;
+        max-width: 900px;
+        background: #5a4637;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 0 20px black;
+        text-align: center;
+    }
+
+    img {
+        width: 100%;
+        max-height: 80vh;
+        object-fit: contain;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .btn {
+        background: #2d241d;
+        color: white;
+        padding: 12px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    .btn:hover {
+        background: #3a3027;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="viewer">
+    <img id="page" src="">
+    <div>
+        <button class="btn" onclick="prev()">◀ Geri</button>
+        <button class="btn" onclick="next()">İleri ▶</button>
+    </div>
+    <p id="count"></p>
+</div>
+
+<script>
+    let pages = [];
+    let index = 0;
+
+    // images klasöründeki tüm png dosyalarını otomatik yükler (1.png, 2.png, ...)
+    let i = 1;
+    function loadImages() {
+        let img = new Image();
+        img.src = `images/${i}.png`;
+
+        img.onload = function() {
+            pages.push(img.src);
+            if (pages.length === 1) loadPage(0);
+            i++;
+            loadImages();
+        }
+
+        img.onerror = function() {
+            // başka resim yok, dur
+        }
+    }
+
+    loadImages();
+
+    function loadPage(i) {
+        index = i;
+        document.getElementById("page").src = pages[index];
+        document.getElementById("count").innerText =
+            "Sayfa " + (index + 1) + " / " + pages.length;
+    }
+
+    function next() {
+        if (index < pages.length - 1) loadPage(index + 1);
+    }
+
+    function prev() {
+        if (index > 0) loadPage(index - 1);
+    }
+</script>
+
+</body>
+</html>
